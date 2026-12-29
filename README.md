@@ -24,8 +24,8 @@ Markdown. Raw HTML, including embed scripts, is intentionally preserved.
 
 ## Build settings
 
-The build reads the existing .env. Variables supplied by the shell or
-hosting project take precedence. All values below are public.
+The build reads `.env` and then `.env.local` when present. Shell or hosting
+variables take precedence over both files. All values below are public.
 
 - NEXT_PUBLIC_TITLE supplies the Open Graph site title.
 - NEXT_PUBLIC_DESCRIPTION supplies the default description.

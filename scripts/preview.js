@@ -13,13 +13,13 @@ const types = {
 const files = new Map();
 for (const file of await readdir("dist", { recursive: true, withFileTypes: true })) {
   if (!file.isFile()) continue;
-  const path = file.parentPath.slice("dist".length) + "/" + file.name;
+  const path = file.parentPath.slice("dist".length).replaceAll("\\", "/") + "/" + file.name;
   files.set(path === "/index.html" ? "/" : path.replace(/\.html$/, ""), path);
 }
 
 createServer(async (req, res) => {
   const path = req.url.split("?")[0];
-  const clean = path.replace(/\/$/, "").replace(/\.html$/, "") || "/";
+  const clean = path === "/index.html" ? "/" : path.replace(/\/$/, "").replace(/\.html$/, "") || "/";
   const file = files.get(clean);
   if (file && clean !== path) {
     res.writeHead(308, { Location: clean }).end();

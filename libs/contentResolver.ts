@@ -17,7 +17,8 @@ export function getAllPosts(): Post[] {
       const { data, content } = matter.read(join("content", slug, "index.md"));
       const { title, date, tags } = data;
       if (!/^\d{4}-\d{2}-\d{2}$/.test(slug) || typeof title !== "string" ||
-          typeof date !== "string" || !/^\d{8}$/.test(date) || !Array.isArray(tags)) {
+          typeof date !== "string" || !/^\d{8}$/.test(date) ||
+          !Array.isArray(tags) || tags.some(tag => typeof tag !== "string")) {
         throw new Error(`Invalid post: ${slug}`);
       }
       return { slug, title, date, tags, content };

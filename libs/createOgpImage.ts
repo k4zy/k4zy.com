@@ -1,4 +1,4 @@
-import base64url from "base64url";
+const base64url = (value: string) => Buffer.from(value).toString("base64url");
 
 export const createOgpImage = (baseImageUrl: string, title: string) => {
   const blendY = title.length > 16 ? 180 : 210;

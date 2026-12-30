@@ -1,44 +1,27 @@
 {
-  "name": "microcms-next-jamstack-blog",
+  "name": "k4zy.com",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint .",
-    "today": "node scripts/today.js"
+    "build": "tsc && node --env-file-if-exists=.env --env-file-if-exists=.env.local .build/build.js",
+    "typecheck": "tsc --noEmit",
+    "dev": "npm run build && node scripts/preview.js",
+    "today": "node scripts/today.cjs"
   },
-  "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
-    "base64url": "^3.0.1",
+  "devDependencies": {
     "dayjs": "^1.11.21",
-    "framer-motion": "^12.42.2",
     "gray-matter": "^4.0.3",
-    "handlebars": "^4.7.9",
     "highlight.js": "^11.11.1",
-    "microcms-js-sdk": "^3.4.0",
-    "next": "^16.2.10",
-    "next-head-seo": "^0.1.3",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
     "rehype-external-links": "^3.0.0",
     "rehype-highlight": "^7.0.2",
     "rehype-raw": "^7.0.0",
     "rehype-stringify": "^10.0.1",
-    "remark": "^15.0.1",
-    "remark-html": "^16.0.1",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "retext-stringify": "^4.0.0",
-    "unified": "^11.0.5"
-  },
-  "devDependencies": {
-    "@eslint/eslintrc": "^3.3.6",
-    "@types/gtag.js": "^0.0.20",
+    "unified": "^11.0.5",
     "@types/node": "^26.1.1",
-    "@types/react": "^19.2.17",
-    "eslint": "^9.39.5",
-    "eslint-config-next": "^16.2.10"
+    "typescript": "^5.9.3",
+    "hono": "^4.13.28"
   }
 }

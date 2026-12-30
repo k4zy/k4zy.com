@@ -33,8 +33,13 @@ variables take precedence over both files. All values below are public.
 - NEXT_PUBLIC_GOOGLE_ANALYTICS_ID is optional. Leave empty to omit analytics.
 
 vercel.json selects Other, installs build dependencies and publishes dist.
-Article URLs omit .html and trailing slashes. Unknown paths use 404.html
-without a catch-all rewrite. Keep the existing Git integration, project,
+Article URLs omit .html and trailing slashes. On Vercel, unknown paths
+returned the home page with HTTP 200 even with dist/404.html present.
+The [routes](https://vercel.com/docs/project-configuration/vercel-json#routes)
+check the filesystem first, then serve /404 (404.html under cleanUrls)
+with an explicit HTTP 404 for misses.
+
+Keep the existing Git integration, project,
 branch and Deploy Hook. A rebuild reads only committed posts from the
 selected revision. Verify Dashboard overrides, environment, Git connection
 and Hook source before rollout.

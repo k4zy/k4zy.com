@@ -46,3 +46,45 @@ and Hook source before rollout.
 
 The same dist can be hosted on Cloudflare Pages with extensionless HTML
 and a root 404.html. Reconfigure build variables and triggers when moving.
+
+## Cloudflare preview (Workers Static Assets)
+
+Keep Vercel and its hooks unchanged. Use a POSIX shell and run
+`npm run build:cloudflare` before `npm run wrangler -- dev --local --ip 127.0.0.1`.
+The two builds replace the same dist directory. Never publish ordinary
+`npm run build` output to Workers. It lacks the preview safeguards and 308s.
+Wrangler is fetched on demand at a fixed version, outside the site dependencies.
+
+### First publication (requires separate approval)
+
+1. After reviewing the Vercel production impact and merging separately, open
+   Workers & Pages → Create application → Import a repository (GitHub).
+   Select only `k4zy/k4zy.com`, branch `master`, root `.` (repository root),
+   Worker name `k4zy-com`. Verify the account and workers.dev subdomain.
+   Use the committed configuration without framework generation, routes or domains.
+2. In [Builds settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
+   set the following for both production and trusted preview branches.
+   Use [Node](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
+   `NODE_VERSION=26.7.0` with bundled npm (tested with 11.19.0, verify logs).
+   Set `SKIP_DEPENDENCY_INSTALL=1` so the build installs exactly once.
+   Check public `NEXT_PUBLIC_TITLE` and `NEXT_PUBLIC_DESCRIPTION` against the
+   site settings. The build forces `NEXT_PUBLIC_APP_ROOT_URL=https://www.k4zy.com`
+   and empty `NEXT_PUBLIC_GOOGLE_ANALYTICS_ID` even with dotenv files.
+
+   | Field | Command |
+   | --- | --- |
+   | Build | `npm ci --include=dev && npm run build:cloudflare` |
+   | Deploy (master) | `npm run wrangler -- deploy` |
+   | Preview (trusted branches only) | `npm run wrangler -- preview` |
+
+3. Inspect the build API token before clicking **Deploy**. Automatic permissions
+   can include KV, R2 and zone routes edits. If excessive, stop. Consider
+   creating the Worker separately with approval, then connecting Git under
+   Settings → Builds with a token scoped to that Worker's Editor role
+   if supported. Verify preview permissions separately. Leave untrusted
+   branch builds disabled.
+4. Only after approval click **Deploy**. This can make master public immediately.
+   Both workers.dev and branch previews omit GA and send noindex. This does
+   not restrict access. Check headers, canonical and OG URLs, article redirects
+   with queries and real 404s on both hosts. Keep Vercel live. DNS, www cutover,
+   indexing, host-restricted GA and R2 each require a separate decision.

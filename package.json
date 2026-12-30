@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "tsc && node --env-file-if-exists=.env --env-file-if-exists=.env.local .build/build.js",
+    "build:cloudflare": "NEXT_PUBLIC_APP_ROOT_URL=https://www.k4zy.com NEXT_PUBLIC_GOOGLE_ANALYTICS_ID= npm run build && node scripts/prepare-cloudflare.mjs",
+    "wrangler": "npx --yes wrangler@4.177.0",
     "typecheck": "tsc --noEmit",
     "dev": "npm run build && node scripts/preview.js",
     "today": "node scripts/today.cjs"
